@@ -1,0 +1,10 @@
+# AgentShield AI — runtime dependencies
+# Pinned to minor ranges so Streamlit Community Cloud resolves reproducibly.
+
+streamlit>=1.67,<2.0
+pandas>=2.2
+numpy>=1.26
+altair>=5.4
+PyYAML>=6.0
+requests>=2.32
+reportlab>=4.2

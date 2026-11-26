@@ -1,0 +1,15 @@
+* text=auto
+
+# Source and config stay LF everywhere so CI and local runs agree
+*.py   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+
+# Binary assets
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.pdf  binary
