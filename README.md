@@ -1,4 +1,20 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: a60f8e46820ea466ef0868a20e79d739_ff2bbb28e9fa11f1961f525400f8a581
+    ReservedCode1: s3cbLxVBiS/NMpouyElT0ILnP/uiZThCbEh+Np4o07Ri+eeI7a/zGFX4LyjUU3eQMNRy7S6ycPsNcag+n9PDBQGvcdozvPkOYfvA75by9+usoUiv7g91ldyCTnz6HGrUkRjtoVRfS+0/fOLuNquXoIpULwikW22TcT67LVwdqxEZj6F76CIC7XcNGnM=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: a60f8e46820ea466ef0868a20e79d739_ff2bbb28e9fa11f1961f525400f8a581
+    ReservedCode2: s3cbLxVBiS/NMpouyElT0ILnP/uiZThCbEh+Np4o07Ri+eeI7a/zGFX4LyjUU3eQMNRy7S6ycPsNcag+n9PDBQGvcdozvPkOYfvA75by9+usoUiv7g91ldyCTnz6HGrUkRjtoVRfS+0/fOLuNquXoIpULwikW22TcT67LVwdqxEZj6F76CIC7XcNGnM=
+---
+
 # AgentShield AI
+
+[![Live demo](https://img.shields.io/badge/live%20demo-hamid--agentshield.streamlit.app-FF4B4B?logo=streamlit&logoColor=white)](https://hamid-agentshield.streamlit.app/)
+
+**▶ Live demo — <https://hamid-agentshield.streamlit.app/>**
+Hosted on Streamlit Community Cloud. No install and no sign-in; the app opens on the Dashboard.
 
 **AI security scanning & governance console for agentic systems — built with Python and Streamlit.**
 
@@ -20,10 +36,13 @@ inert text and are never executed, and secrets are redacted before they reach th
 |---|---|
 | **Repository** | [hamids-ai-automations/agentshield-ai](https://github.com/hamids-ai-automations/agentshield-ai) — public, `658ca9b` |
 | **CI** | Green on `52d211a` — `.github/workflows/ci.yml` runs `ruff check`, `pytest` (34 tests with coverage), a headless `AppTest` render pass over all six pages, `pip-audit` and a committed-secrets guard |
-| **Hosted demo** | **Not deployed yet.** Streamlit Community Cloud requires an interactive GitHub OAuth login, which has not been completed — run it locally, see [Getting started](#getting-started) |
-| **Data** | SQLite under `data/` (git-ignored); a fresh clone starts empty, use **Load demo workspace** |
+| **Hosted demo** | **Live** — <https://hamid-agentshield.streamlit.app/> on Streamlit Community Cloud (repo `hamids-ai-automations/agentshield-ai`, branch `main`, entrypoint `app.py`; Python 3.14.10, streamlit 1.67.0) |
+| **Data** | SQLite under `data/` (git-ignored); a fresh clone **and the hosted instance** start empty — click **Load demo workspace** to populate it |
 
-Nothing here is a live service. The screenshots below were captured from a local run.
+The hosted instance starts on an **empty database**, so the Dashboard reads *"No scans yet"* until you click
+**Load demo workspace**. Nothing from a local `data/` directory is ever uploaded, and anything you scan on the
+hosted app is discarded on the next rebuild. The screenshots below were captured from a local run against a
+database holding three saved scans and 22 findings.
 
 ---
 
@@ -182,7 +201,8 @@ result so a scan can be reproduced exactly.
 
 ### Requirements
 - Python **3.12+**
-- No database server, no cloud account. Everything runs locally — there is no hosted instance yet.
+- No database server and no cloud account needed to run it. For a browser-only look, use the live instance
+  at <https://hamid-agentshield.streamlit.app/>; for local use follow the steps below.
 
 ### Install & run
 
@@ -272,21 +292,28 @@ Found a vulnerability? Please open a private security advisory rather than a pub
 
 ---
 
-## Deployment (Streamlit Community Cloud)
+## Deployment (Streamlit Community Cloud) — live
 
-The source is already public at
-<https://github.com/hamids-ai-automations/agentshield-ai> and CI is green, so only the hosting step is
-outstanding:
+Live instance: **<https://hamid-agentshield.streamlit.app/>**
 
-1. ~~Push this repository to GitHub (public)~~ — done, `658ca9b`, CI fix `52d211a`.
-2. On <https://share.streamlit.io> choose **New app**, pick the repo, branch `main`, main file `app.py`.
-   This console step requires an interactive GitHub OAuth login, which is why the app is **not live yet**.
-3. Optional: add `GEMINI_API_KEY` under **Settings → Secrets**.
-4. Deploy. `requirements.txt` is resolved automatically; `data/` is ephemeral on redeploy, so use
-   **Load demo workspace** after a fresh start (or wire `DB_PATH` to external storage).
+| Setting | Value |
+|---|---|
+| Repository / branch | `hamids-ai-automations/agentshield-ai` · `main` · first commit `658ca9b`, CI fix `52d211a` |
+| Main file path | `app.py` |
+| Runtime provisioned by the platform | Python 3.14.10 · streamlit 1.67.0 |
+| Secrets | none — the assistant falls back to the offline knowledge base |
 
-Until the instance exists, treat every URL except the GitHub repository as non-existent. Local run is the
-supported way to see it: `streamlit run app.py`.
+Pushes to `main` rebuild the app automatically. To create a separate instance: on <https://share.streamlit.io>
+choose **New app**, pick the repo, branch `main`, main file `app.py`, optionally add `GEMINI_API_KEY` under
+**Settings → Secrets**, and deploy.
+
+Operational notes for the hosted instance:
+
+- It starts on an **empty SQLite database**, so the Dashboard shows *"No scans yet"* — click **Load demo
+  workspace** to populate it with sample scans, prompts and telemetry.
+- `data/` is ephemeral: anything you scan on the hosted app is lost on the next rebuild or restart. Wire
+  `DB_PATH` to external storage if you need retention.
+- Your local `data/` directory is git-ignored and is never uploaded.
 
 ---
 
@@ -315,3 +342,4 @@ supported way to see it: `streamlit run app.py`.
 - WhatsApp: +92 316 7417135
 
 Built with [Streamlit](https://streamlit.io) 1.67, Pandas, Altair, ReportLab and pytest.
+*（内容由AI生成，仅供参考）*

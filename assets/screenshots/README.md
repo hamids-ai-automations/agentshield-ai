@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: a60f8e46820ea466ef0868a20e79d739_031dfe43e9fb11f1a20652540072b1e8
+    ReservedCode1: HwgJkugD3qJW6ig9ogaJWL9PwFkqkOSvUlHW4oXEaY//oUXgbKPoGI/wKnC+e7RDIZmjI3ROVoWIaHIOI1HB7Zp2usNrVpIheO1Ez4J+w4m1J+nwhZLi0PNAFcxdbXqR3sPzPRvcDDr/54OtoR81RrIbX7tkiyWk/jxXuIIigVyQFlEflTc6oooNvRI=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: a60f8e46820ea466ef0868a20e79d739_031dfe43e9fb11f1a20652540072b1e8
+    ReservedCode2: HwgJkugD3qJW6ig9ogaJWL9PwFkqkOSvUlHW4oXEaY//oUXgbKPoGI/wKnC+e7RDIZmjI3ROVoWIaHIOI1HB7Zp2usNrVpIheO1Ez4J+w4m1J+nwhZLi0PNAFcxdbXqR3sPzPRvcDDr/54OtoR81RrIbX7tkiyWk/jxXuIIigVyQFlEflTc6oooNvRI=
+---
+
 # Screenshots
 
 Six full-page captures from the running app, one per route. Committed so the root README renders.
@@ -19,3 +30,4 @@ read-only mode — the destructive `Load demo workspace` action was **not** trig
 
 Regenerate with any browser automation: start the app (`streamlit run app.py`), visit each route, wait for
 charts, expand the containers, then capture full-page. Keep the browser chrome out of frame.
+*（内容由AI生成，仅供参考）*
