@@ -14,18 +14,42 @@ inert text and are never executed, and secrets are redacted before they reach th
 
 ---
 
-## Live demo
+## Status
 
 | | |
 |---|---|
-| **Live app** | `https://agentshield-ai.streamlit.app` *(Streamlit Community Cloud)* |
-| **Dashboard** | ![Dashboard](assets/screenshots/dashboard.png) |
-| **Scanner** | ![Security scanner](assets/screenshots/scanner.png) |
-| **Prompt analyzer** | ![Prompt analyzer](assets/screenshots/prompt-analyzer.png) |
-| **Demo GIF** | ![Walkthrough](assets/screenshots/demo.gif) |
+| **Repository** | [hamids-ai-automations/agentshield-ai](https://github.com/hamids-ai-automations/agentshield-ai) — public, `658ca9b` |
+| **CI** | Green on `52d211a` — `.github/workflows/ci.yml` runs `ruff check`, `pytest` (34 tests with coverage), a headless `AppTest` render pass over all six pages, `pip-audit` and a committed-secrets guard |
+| **Hosted demo** | **Not deployed yet.** Streamlit Community Cloud requires an interactive GitHub OAuth login, which has not been completed — run it locally, see [Getting started](#getting-started) |
+| **Data** | SQLite under `data/` (git-ignored); a fresh clone starts empty, use **Load demo workspace** |
 
-The screenshots above are placeholders in this repository snapshot — run the app locally
-(`streamlit run app.py`) and drop real captures into `assets/screenshots/`.
+Nothing here is a live service. The screenshots below were captured from a local run.
+
+---
+
+## Screenshots
+
+Six full-page captures from the running app (Chromium, viewport 1600×1000, full-page, light theme) against a
+local database holding three saved scans and 22 findings, so charts and KPI strips show real data rather than
+mocks. Files live in `assets/screenshots/`.
+
+**Dashboard** — portfolio posture, severity mix, findings trend, category heat and recent activity.
+![Dashboard](assets/screenshots/01-dashboard.png)
+
+**Security scanner** — grade, severity filter and per-finding evidence/remediation from a static config scan.
+![Security scanner](assets/screenshots/02-scanner.png)
+
+**Prompt analyzer** — risk band, matched injection families and a defanged preview safe to paste into a ticket.
+![Prompt analyzer](assets/screenshots/03-prompts.png)
+
+**Agent monitoring** — KPI strip plus volume/spend, failure-rate, latency and token-mix charts over real telemetry.
+![Agent monitoring](assets/screenshots/04-monitoring.png)
+
+**AI assistant** — grounded chat; without a key it answers from the offline knowledge base.
+![AI assistant](assets/screenshots/05-assistant.png)
+
+**Reports** — executive summary, fix-first priorities and PDF/JSON/CSV export.
+![Reports](assets/screenshots/06-reports.png)
 
 ---
 
@@ -158,7 +182,7 @@ result so a scan can be reproduced exactly.
 
 ### Requirements
 - Python **3.12+**
-- No database server, no cloud account. Everything runs locally.
+- No database server, no cloud account. Everything runs locally — there is no hosted instance yet.
 
 ### Install & run
 
@@ -225,6 +249,12 @@ temporary directory, so tests never touch your real database.
 To verify rendering without a browser, `streamlit.testing.v1.AppTest` is used to boot each page
 headless and assert zero exceptions (see *Quality gates* below).
 
+GitHub Actions runs exactly this on every push to `main` — `.github/workflows/ci.yml`, job `quality`
+(`ruff` → `pytest --cov` → `scripts/smoke_pages.py`) plus a `security` job (`pip-audit`, `gitleaks`, and a
+guard that `.streamlit/secrets.toml` is never committed). Last result: **green on `52d211a`**, the commit
+that added `pythonpath` to `pyproject.toml` so `modules`/`ui`/`database` resolve when pytest runs outside the
+project root.
+
 ---
 
 ## Security posture of this app
@@ -244,12 +274,19 @@ Found a vulnerability? Please open a private security advisory rather than a pub
 
 ## Deployment (Streamlit Community Cloud)
 
-1. Push this repository to GitHub (public).
-2. On <https://share.streamlit.io> choose **New app**, pick the repo, branch `main`,
-   main file `app.py`.
+The source is already public at
+<https://github.com/hamids-ai-automations/agentshield-ai> and CI is green, so only the hosting step is
+outstanding:
+
+1. ~~Push this repository to GitHub (public)~~ — done, `658ca9b`, CI fix `52d211a`.
+2. On <https://share.streamlit.io> choose **New app**, pick the repo, branch `main`, main file `app.py`.
+   This console step requires an interactive GitHub OAuth login, which is why the app is **not live yet**.
 3. Optional: add `GEMINI_API_KEY` under **Settings → Secrets**.
 4. Deploy. `requirements.txt` is resolved automatically; `data/` is ephemeral on redeploy, so use
    **Load demo workspace** after a fresh start (or wire `DB_PATH` to external storage).
+
+Until the instance exists, treat every URL except the GitHub repository as non-existent. Local run is the
+supported way to see it: `streamlit run app.py`.
 
 ---
 
